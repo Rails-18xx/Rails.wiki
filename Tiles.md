@@ -1,5 +1,4 @@
-#Tiles
-From rails
+# Tiles
 
 This page will contain informations for someone that is trying to implement new games in Rails and has questions about the Tiles.
 Tile identifiers
