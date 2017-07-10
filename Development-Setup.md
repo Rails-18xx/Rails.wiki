@@ -16,8 +16,8 @@ Step-by-Step setup:
 
    * Create a new clean workspace (File => Switch Workspace).
    * Start the Import from a Git Repository wizard (File => Import => Git => Projects from Git)
-   * Select Clone...: Add the git link git://rails.git.sourceforge.net/gitroot/rails/rails in Location => URI
-   * Next: Select the branches to clone. Currently there is only master available.
+   * Select Clone...: Add the git link https://github.com/Rails-18xx/Rails.git in Location => URI
+   * Next: Select the branches to clone. The latest development branch is rails_2_develop currently replacing master.
    * Next: Select the destination directory for the local repository. Important: Choose not the identical folder or a subfolder of the one used for the Eclipse workspace.
    * Finish: It takes some time to download the whole history of the rails project.
    * Next: Keep the default selections (Import Existing Projects and the top-level folder as working directory).
