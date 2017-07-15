@@ -141,13 +141,13 @@ For this export action, it does not matter what options are selected or entered;
 
 TileDictionary.xml is created as a one-line XML file. To properly format it, use the Perl script <tools_path>/formatxml.pl, or load the file in Eclipse and format it with XMLBuddy.
 
-# Making Tiles.xml
+## Making Tiles.xml
 
 As explained elsewhere in this Wiki, Rails uses two types of files named Tiles.xml. The processes to create these files are explained below.
 
 Warning: never modify Tiles.xml files manually; such modifications will mercilessly be overwritten when the processes described below are executed. All additional tile properties must find a place in either TileSet.xml or Map.xml, as best fits the needs.
 
-## The overall Tiles.xml file
+### The overall Tiles.xml file
 
 The overall Tiles.xml file is located in the tiles directory. It is created by running Java class tools.ConvertTilesXML, which is included in the Rails repository. I use the following Windows script (named tilexml.bat):
 
@@ -159,7 +159,7 @@ where the properties file includes the log4j configuration (I suppose this is no
 
 The Java program creates a one-line XML file. The Perl script formatxml.pl should properly format it. Alternatively, load it in Eclipse and format it with XMLBuddy.
 
-## The per-game Tiles.xml file
+### The per-game Tiles.xml file
 
 Each game has its own subset of tile descriptions in a file that is also named Tiles.xml, but is located in data/<game-name>. This type of file is created by running Java class tools.MakeGameTileSets, and uses the information in TileSet.xml (which must already exist) to create the per-game Tile.xml. The game name(s) must be provided as argument(s). I use the following Windows script, named tileset.bat:
 
