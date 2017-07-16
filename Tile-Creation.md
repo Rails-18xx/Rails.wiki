@@ -18,6 +18,20 @@
 
 # TileDesigner
 
+To create the SVG images and the XML descriptions of 18xx tiles in Rails we use the program TileDesigner 1.3.1 by Marco Rocci (see http://www.rails18xx.it/software.html ). This program has not been maintained since 2004, and we do not have the source code, but currently this program is all we have to create tiles, and the quality of the images is very good, so we have chosen to live with its limitations and bugs. 
+
+Some of its limitations are:
+- tile identifiers must be numeric;
+- graphics like water and mountain symbols are not supported;
+- the strangest omission is that pointy tracks, as occur on off-board hexes, are not supported;
+- invisible connections, such as occur in some 1830 Reading variant cities, are not supported. 
+For this and other reasons, it is sometimes necessary to modify SVG tiles manually, and/or to have two versions of the same tile: an "internal" version, to describe connectivity in XML, and an "external"version, which is the SVG being displayed.
+
+The program comes with a tile database, originally containing 442 tiles, mostly tiles with IDs as defined in Blackwater Station's Tile Encyclopedia. It also contains the preprinted 1830 hexes as tiles with negative numbers. We have continued this approach when new tiles were added for other games, initially without much of a system, but in a leter stage we have started to use a more systematic approach using large negative numbers for preprinted tiles. The total tile set now adds up to 559 tiles.
+
+For the real (positive) tiles we follow the physical tile IDs where possible, adding 1000/2000/3000 in case of duplicate IDs (as did the original Tile Encyclopedia). The occasional alphanumeric ID has to be replaced by some number; there isn't yet a rule for that.
+
+Since some time it is possible to display a different ("external") number than the (internal) tile ID to identify tiles textually in all Rails windows, and from the next release this external ID can be alphanumeric (see 1830 Coalfields, in progress). However, the tile images still display internal IDs only. I suppose the SVG tiles could be tweaked manually to show alphanumeric IDs well, but I haven't looked into that. (BTW the internal IDs are omitted on the preprinted tiles, TileDesigner has a seperate 'export' option for that).
 
 # Tile identifiers
 
@@ -25,9 +39,9 @@ Since Francis Tresham created the first 18xx game - it was 1829 - the tiles have
 
 The consequences for the Rails projects are mainly:
 
-    There are no identifiers for hexes on the maps
-    Some identifiers have been used for different tiles
-    Some identifiers have alphabetic characters, but TileDesigner 1.3.1 accepts only numbers 
+- There are no identifiers for hexes on the maps
+- Some identifiers have been used for different tiles
+- Some identifiers have alphabetic characters, but TileDesigner 1.3.1 accepts only numbers 
 
 The approach to circumvent these limitations is, since the "Storm and Stress"-phase till today, not standardized in Rails. Mainly it was up to the volunteers to come to a solution day by day. Erik Vos wrote a nice summary that can be found on Excerpts#Excerpt_002
 
