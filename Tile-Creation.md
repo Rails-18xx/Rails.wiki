@@ -1,7 +1,4 @@
-Tile creation
-From rails
-Jump to: navigation, search
-Contents
+# Contents
 
     1 Tile identifiers
     2 Working with TileDesigner
