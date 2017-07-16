@@ -1,3 +1,5 @@
+_Revised July 2017 by Erik Vos_
+
 # Contents
 
     1 TileDesigner
