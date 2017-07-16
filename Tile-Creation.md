@@ -94,7 +94,9 @@ To export SVG image files:
 
 Select File | Export | Images. Select or enter the following details:
 
-    Folder: where you want to store the images. Note: TD creates a subdirectory named TileDictionary below the directory that is entered here and saves all image files in that subdirectory.
+    Folder: where you want to store the images. 
+         (note: TD creates a subdirectory named TileDictionary below the directory 
+          that is entered here and saves all image files in that subdirectory.)
     Image format: SVG
     Scale: 1
     Tile size: 170
@@ -102,7 +104,8 @@ Select File | Export | Images. Select or enter the following details:
         ID: either checked or unchecked, see below.
         Grid: unchecked
         Frame: checked 
-    File name template: tile<c0> (note: this is essential, and deviates from the factory setting).
+    File name template: tile<c0> 
+        (note: this is essential, and deviates from the factory setting).
     Leave all other options unchecked, except the Top checkboxes. 
 
 Finally press OK.
@@ -123,8 +126,8 @@ This script removes the xmlns attribute. A free Windows Perl implementation can 
 
 Many special tiles cannot be created by TileDesigner, which pretty much is limited to creating the kind of tiles known shortly after 2000. Other tiles can be created in various ways:
 
-    By editing an SVG file in a text editor (SVG is based upon XML).
-    By creating a new tile, or editing an existing tile in Inkscape (the leading SVG editor). In this case, special instructions apply (see below). 
+- By editing an SVG file in a text editor (SVG is based upon XML).
+- By creating a new tile, or editing an existing tile in Inkscape (the leading SVG editor). In this case, special instructions apply (see below). 
 
 Any tiles created or modified this way should be stored separately, to avoid being overwritten by a new export from TileDesigner. I am storing such tiles in the directory handmade.
 
@@ -133,8 +136,10 @@ Any tiles created or modified this way should be stored separately, to avoid bei
 If tiles are modified with Inkscape, before saving, set the following properties before saving the new image:
 
     Under File | DocumentProperties:
-        First press 'Fit page to selection'. For edited images, this should change the size to Width=393.00 and Height=341.00.
-        For unknown reasons, TileDesigner adds extra whitespace below the tile image. To emulate this, change the Height to 357.50. 
+        First press 'Fit page to selection'. For edited images, this should change 
+            the size to Width=393.00 and Height=341.00.
+        For unknown reasons, TileDesigner adds extra whitespace below the tile image. 
+            To emulate this, change the Height to 357.50. 
     Then save the tile. 
 
 For newly created tiles, make sure that the size ends up identically, i.e. Width=393.00 and Height=357.00
