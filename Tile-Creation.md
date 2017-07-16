@@ -62,19 +62,19 @@ Not prescriptive, but for information only
 
 My local directory structure, to which I will refer below, is shown here. Only files relevant to the tile creation process are mentioned. Only directories and files shown in bold are in the repository.
 
-`                          tiles`
-                            `|`
-     `+----------------------+-------------+-----------------+----------------+`
-     `|                      |             |                 |                |`
-     `|                     svg         TDwithID          TDwoID          handmade`
-  `TileDesigner.exe          |             |                 |                |`
-  `TileDictionary.18t        |             +------+          +------+         |`
-  `TileDictionary.xml        |             |      |          |      |         |`
-  `Tiles.xml             tile#.svg     tile#.svg  |      tile#.svg  |     tile#.svg`
-  `CombineTiles.pl                                |                 |`
-  `FixInvisibility.pl                       TileDictionary   TileDictionary`
-  `tileset.bat                                    |                 |`
-  `tilexml.bat                                tile#.svg         tile#.svg`
+                           tiles
+                             | 
+      +----------------------+-------------+-----------------+----------------+ 
+      |                      |             |                 |                |
+      |                     svg         TDwithID          TDwoID          handmade
+     TileDesigner.exe        |             |                 |                |
+     TileDictionary.18t      |             +------+          +------+         |
+     TileDictionary.xml      |             |      |          |      |         |
+     Tiles.xml           tile#.svg     tile#.svg  |      tile#.svg  |     tile#.svg
+     CombineTiles.pl                              |                 |
+     FixInvisibility.pl                     TileDictionary   TileDictionary
+     tileset.bat                                  |                 |
+     tilexml.bat                              tile#.svg         tile#.svg
 
 ## Designing tiles
 
