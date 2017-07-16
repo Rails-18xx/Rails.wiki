@@ -1,20 +1,22 @@
 # Contents
 
-    1 Tile identifiers
-    2 Working with TileDesigner
-        2.1 Introduction
-        2.2 Directory structure
-        2.3 Designing tiles
-        2.4 Exporting images
-            2.4.1 Fixing images
-        2.5 'Handmade' images
-            2.5.1 Instructions for Inkscape
-        2.6 Publishing images
-    3 Creating XML tile descriptions
-        3.1 Exporting XML from TileDesigner
-        3.2 Making Tiles.xml
-            3.2.1 The overall Tiles.xml file
-            3.2.2 The per-game Tiles.xml file
+    1 TileDesigner
+    2 Tile identifiers
+    3 Working with TileDesigner
+        3.1 Introduction
+        3.2 Directory structure
+        3.3 Designing tiles
+        3.4 Exporting images
+            3.4.1 Fixing images
+        3.5 'Handmade' images
+            3.5.1 Instructions for Inkscape
+        3.6 Publishing images
+    4 Creating XML tile descriptions
+        4.1 Exporting XML from TileDesigner
+        4.2 Making Tiles.xml
+            4.2.1 The overall Tiles.xml file
+            4.2.2 The per-game Tiles.xml file
+    5 Infrequently asked questions
 
 # TileDesigner
 
