@@ -24,8 +24,9 @@ Some of its limitations are:
 - tile identifiers must be numeric;
 - graphics like water and mountain symbols are not supported;
 - the strangest omission is that pointy tracks, as occur on off-board hexes, are not supported;
-- invisible connections, such as occur in some 1830 Reading variant cities, are not supported. 
-For this and other reasons, it is sometimes necessary to modify SVG tiles manually, and/or to have two versions of the same tile: an "internal" version, to describe connectivity in XML, and an "external"version, which is the SVG being displayed.
+- invisible connections, such as occur in some 1830 Reading variant cities, are not supported.
+ 
+For this and other reasons, it is sometimes necessary to exit SVG tile descriptions manually, and/or to have two versions of the same tile: an "internal" version, to generate the XML connectivity description, and an "external" version, to create the SVG file being displayed.
 
 The program comes with a tile database, originally containing 442 tiles, mostly tiles with IDs as defined in Blackwater Station's Tile Encyclopedia. It also contains the preprinted 1830 hexes as tiles with negative numbers. We have continued this approach when new tiles were added for other games, initially without much of a system, but in a leter stage we have started to use a more systematic approach using large negative numbers for preprinted tiles. The total tile set now adds up to 559 tiles.
 
@@ -35,13 +36,13 @@ Since some time it is possible to display a different ("external") number than t
 
 # Tile identifiers
 
-Since Francis Tresham created the first 18xx game - it was 1829 - the tiles have a number printed on the face side to identify them. To make a long story short, the numbering of tiles in the growing 18xx genre was not a linear affair. We can read and see the fruits of efforts by individuals in the Tile Encyclopedia.
+Since Francis Tresham created the first 18xx game (1829), tiles have been identified by a number printed on one face side identification. To make a long story short, the numbering of tiles in the growing 18xx genre was not a linear affair. We can read and see the fruits of efforts by individuals in the Tile Encyclopedia on Blackwater Station.
 
-The consequences for the Rails projects are mainly:
+Some consequences for the Rails projects are:
 
-- There are no identifiers for hexes on the maps
-- Some identifiers have been used for different tiles
-- Some identifiers have alphabetic characters, but TileDesigner 1.3.1 accepts only numbers 
+- No tile identifiers exist for preprinted tracks on the maps; for these "preprinted tiles" we follow Marco Rocci's approach by assiging negative numbers to such tiles, which, however, must not be displayed. (Note: even though in some we have a background graphic that includes such tracks, we still need a tile definition to describe connectivity in XML).
+- The same identifier has sometimes been used for different tiles (in different games); here we follow the Tile Encyclopedia by adding a thousandfold (1000, 2000, 3000) to the numbers of later published tiles.
+- Some tile identifiers have alphabetic characters, but TileDesigner only accepts numbers; to my knowledge this has not yes occurred in Rails games, but when it occurs, the best approach could be to assing unused 4-digit numbers of which the final digits correspond to the final digits on such tiles.
 
 The approach to circumvent these limitations is, since the "Storm and Stress"-phase till today, not standardized in Rails. Mainly it was up to the volunteers to come to a solution day by day. Erik Vos wrote a nice summary that can be found on Excerpts#Excerpt_002
 
