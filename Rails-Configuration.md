@@ -2,15 +2,15 @@
 
 ## Contents
 
-1) [User Information](user-information)
-   1) [Profiles](profiles)
-   2) [User Interface](user-interface)
-2) [Developer Information](developer-information)
-   1) [Setup of new properties](setup-of-new-properties)
-   2) [LocalisedText settings](localisedtext-settings)
-   3) [Implementation Details](implementation-details)
-   4) [Files Location](files-location)
-3) [Archived Information](archived-information)
+1) [User Information](#user-information)
+   1) [Profiles](#profiles)
+   2) [User Interface](#user-interface)
+2) [Developer Information](#developer-information)
+   1) [Setup of new properties](#setup-of-new-properties)
+   2) [LocalisedText settings](#localisedtext-settings)
+   3) [Implementation Details](#implementation-details)
+   4) [Files Location](#files-location)
+3) [Archived Information](#archived-information)
 
 ## User Information
 ### Profiles
