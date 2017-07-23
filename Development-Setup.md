@@ -16,7 +16,8 @@ Step-by-Step setup:
 
 1) Clone the Rails git repository to your local filesystem
    * This can either be done via eclipse, git directly, or using tools like SourceTree on Windows.
-   * The git command is `git clone https://github.com/Rails-18xx/Rails.git _local-directory-path_`
+   * The git command is 
+       `git clone https://github.com/Rails-18xx/Rails.git <local-directory-path>`
 2) Create a new clean workspace (`File -> Switch Workspace`)
 3) Select `File -> Import`
 4) In the newly opened window select `Maven -> Existing Maven Projects` and press `Next`
