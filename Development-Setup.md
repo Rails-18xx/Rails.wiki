@@ -27,3 +27,8 @@ Step-by-Step setup:
 ### IntelliJ
 
 IntelliJ IDEA has a built-in support of git: Checkout repository under Version Control => Checkout from Version Control => Git. An introductory tutorial explains the available functionality. 
+
+### Collaboration
+
+We use Slack as communication channel. If you want to discuss things around Rails-18xx development feel free to join us at:
+https://join.slack.com/t/rails-18xx/shared_invite/zt-ctmyh87p-0FSPRE61UnTie23~ybB6Dg
