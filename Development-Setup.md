@@ -1,9 +1,14 @@
-Development environment setup
-From rails
-Jump to: navigation, search
+## Development Environment Requirements
 
-Until Rails 1.4.2 we used Subversion (svn), in August 2011 we moved to git. 
-This move makes the previous download and installation of git mandatory to setup a Rails development environment.
+You will need:
+* An installed JDK (11+ is supported, 14+ is required to build platform executables)
+* IDE of your choice for development (ie Eclipse, IntelliJ, etc)
+* git (you may be able to avoid this depending on IDE choice)
+
+Optional:
+* gradle (a gradle wrapper is included in the repo but you may also use your own installed version)
+* Slack (see section below)
+
 
 ## IDE Support
 ### Eclipse
@@ -26,9 +31,35 @@ Step-by-Step setup:
 
 ### IntelliJ
 
-IntelliJ IDEA has a built-in support of git: Checkout repository under Version Control => Checkout from Version Control => Git. An introductory tutorial explains the available functionality. 
+IntelliJ IDEA has a built-in support of git: Checkout repository under Version Control => Checkout from Version Control => Git.
 
-### Collaboration
+You can also use the New -> Project within IntelliJ and simply point it at an existing clone of the repo. IntelliJ will automatically pick up the gradle configuration and set the IntelliJ project up correctly.
+
+### Command Line
+
+While you will likely use an IDE such as Eclipse or IntelliJ for the actual development, code building can also be performed from the command line by using the built-in Gradle Wrapper or using a locally installed version of Gradle:
+
+For Linux, Mac:
+* ./gradlew build
+
+For Windows:
+* gradle.bat build
+
+
+## Gradle
+
+We use Gradle to perform builds. You may use the Gradle Wrapper included in the repo (ie gradlew or gradlew.bat) or you may install it yourself.
+
+Some of the commonly used tasks:
+* assemble -- compiles the code and creates the jar file (found in build/lib/)
+* build -- compiles, creates jar and runs tests
+* buildDmgPackage -- creates a DMG package/app for a Mac (should only be executed on a Mac)
+* buildExePackage -- creates a standalone EXE for Windows
+* buildRpmPackage -- creates an RPM for Linux
+* buildDebPackage -- creates a Debian package for Debian 
+
+
+## Collaboration
 
 We use Slack as communication channel. If you want to discuss things around Rails-18xx development feel free to join us at:
 https://join.slack.com/t/rails-18xx/shared_invite/zt-ctmyh87p-0FSPRE61UnTie23~ybB6Dg
