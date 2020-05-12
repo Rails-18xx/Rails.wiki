@@ -8,6 +8,7 @@ Contents
     2 The excerpts
         2.1 Excerpt 001 - Creation Tree for the different xml files
         2.2 Excerpt 002 - Tile identifiers
+        2.3 Discussion around Tiles from Erik Vos on rails-devel
 
 ## Summary of the excerpts
 
@@ -79,3 +80,75 @@ The off-centre city (-10) and village (-1) tiles come from the original TileDesi
 > As the IDs are currently required to be numbers.
 
 For such cases it was proposed to use six-digit negative numbers. But that proposal came after 18AL and 18EU had been done, and IIRC no decision has yet been taken. 
+
+## Tile manipulation
+I've found that making tiles in a text editor is actually easier for
+me! I just start with another tile that is similar and change what is
+needed.
+
+-Tim
+
+> Such misalignment points to a change in the SVG image size. Due to a bug in
+> TileDesigner, all tiles have a white border at the bottom side, which must
+> be retained for correct display. Perhaps you have reduced or removed that
+> white border.
+>
+>
+>
+> I have exported the whole set myself again, using my normal procedure. Tiles
+> -80001 and -80002 have been hand-edited (yes, with a text editor ;-)) to add
+> the extra dots to the “medium cities”, based on your parameters. These tiles
+> also been added to the “handmade” set, so new TD exports will not overwrite.
+>
+>
+>
+> The whole 1880 stuff has now been checked into the repository, so you can
+> find it all there.
+>
+>
+>
+> One more comment: in TileDesigner, please use the “tlMapxxx” tile types for
+> preprinted tiles (negative numbers) only. It doesn’t make a practical
+> difference, but I would prefer to keep using the tile types as originally
+> intended. I have changed the new layable tiles in TileDesigner to mention
+> just the colours.
+>
+> (I only found this because  class ConvertTilesXML choked on
+> “tlMapUpgradableToGray”. I have fixed that bug as well).
+>
+>
+>
+> Erik.
+### Tricks in display manipulations for tiles
+What I usually do in such cases is drawing two tiles in TileDesigner: one with the picture that must be displayed, and one with all allowed track connections. The Map.xml code then looks like (for example the Altoona tile from 1830 Coalfields):
+
+        <Hex name="H12" tile="-30003" pic="-30002" city="Altoona"/>
+
+Where pic= indicates what is displayed, and tile= what is used internally for routing and other purposes.
+
+ You will meet the file Tiles.xml in different places. Despite of the same name, these are different files. Lets call them Tiles.xml(1) and Tiles.xml(2). There is only one Tiles.xml(1) and as many different Tiles.xml(2) as implemented 18xx-variants.
+
+
+Tiles.xml(1)
+can be found it in the folder rails-1.4.1.jar:\tiles\
+This file contains the definition of all the tiles in a format suitable for Rails. It's function is to serve as database to form the Tiles.xml(2) specific to the single 18xx-variants.
+
+Tiles.xml(1) is a product at the end of this chain:
+
+    The program TileDesigner exports the file TileDesigner.xml
+    The file TileDesigner.xml is converted by the Java program/class named rails.util.ConvertTiles to Tiles.xml(1) 
+
+Tiles.xml(2)
+can be found in every folder of the single 18xx-variants rails-1.4.1.jar:\data\18??\
+This file contains only the subset of Tiles.xml(1) needed for the specific 18xx-variant.
+
+Tiles.xml(2) is a product of this chain:
+
+    The Java program/class rails.util.MakeGameTileSets
+        reads out the specific file TileSet.xml to see which Tile# are used in the specific 18xx-variant (+ some checking with Map.xml)
+        extracts from Tiles.xml(1) just the definitions needed for this 18xx-variant
+        stores the result as Tiles.xml(2) 
+
+Comparison Tiles.xml vs.TileSet.xml
+
+It may be helpful to see a short comparison of the content in Tiles.xml vs.TileSet.xml before we dig deeper into the structure of Tiles.xml.
