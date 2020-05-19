@@ -31,6 +31,5 @@ Maintenance releases require some extra steps because we need to ensure that cha
 ### Cherry-pick method
 1. PRs with bugfixes are created against master, as normal.
 2. Commits merged into master are then cherry-picked into the maintenance branch.
-3. A PR with the cherry-picked commits is raised against the maintenance branch and merged.
-4. A new tag `tags/x.y.z` is created _against the maintenance branch_, `x.y`, triggering Github actions to create the release.
-5. Edit the release document to include changelogs, release notes, etc.
+3. A new tag `tags/x.y.z` is created _against the maintenance branch_, `x.y`, triggering Github actions to create the release.
+4. Edit the release document to include changelogs, release notes, etc.
