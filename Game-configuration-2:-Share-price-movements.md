@@ -10,7 +10,7 @@ As yet, the only case that is configurable this way is the way how share prices 
 
 Many games follow the simple 1830 rule that any payout will move the price token one square to the right. However, an increasing number of games follows different schemes. It turns out that a very simple configuration scheme can catch all cases in games that so far have attracted the interest of Rails developers.
 
-The payout effects can be specified in `CompanyManager.xml` per train type within the `<TrainType>` tag as an inner tag  `<AdjustPriceOnPayout>`with the mandatory attribute `pricePerJump`. This attribute contains a list of percentages of the (old) share price that must be reached to cause a share price increase. The list has as many members as the number of different price jumps that the game allows. 
+The payout effects can be specified in `CompanyManager.xml` per train type within the `<TrainType>` tag as an inner tag  `<AdjustPriceOnPayout>`with the mandatory attribute `pricePerJump`. This attribute contains a list of percentages of the (old) share price that must be reached to cause a share price increase. The list has as many members as the largest price jump that the game allows. 
 
 Examples:
 
