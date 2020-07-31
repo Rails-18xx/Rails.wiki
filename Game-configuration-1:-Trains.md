@@ -46,7 +46,7 @@ The current implementation is based upon the following model:
 The two boxes at the left-hand side refer to the **TrainCardType** and **TrainType** described before. 
 These classes are defined by the `<TrainType>` and `<Train>` XML tags. These tag names should perhaps have been made equal to the class names, but for now I have left `<TrainType>` as is, and consequently needed `<Train>`. 
 
-The **TrainCard** and **Train** boxes in the centre side refer to the individual cards and trains, as these are bought and used. Their number is here denoted by `(q)` and equal to the value of the `quantity` attribute.
+The **TrainCard** and **Train** boxes in the centre refer to the individual cards and trains, as these are bought and used. Their number is here denoted by `(q)` and equal to the value of the `quantity` attribute.
 
 Each **TrainCardType** may be related to 1 or 2 **TrainType** instances, and similarly **TrainCard** and **Train**, but **TrainCard** also knows which **Train** has actually been chosen once the card has been bought.
 
