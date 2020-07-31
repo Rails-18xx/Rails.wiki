@@ -1,6 +1,6 @@
-## 1. Configuration of Trains
+# 1. Configuration of Trains
 
-### 1.1. Introduction
+## 1.1. Introduction
 
 The trains of an 18xx game are configured in file `Game.xml` within the tag `<Component name="TrainManager">`.
 
@@ -8,7 +8,7 @@ The details have considerably been changed in June 2020 with the introduction of
 
 _Note (to be moved to the main page): I'm using_ `monospace` _font for XML code snippets, and_ **bold** _font for relevant entity names, which usually are also Java class names._
 
-### 1.2. Train types
+## 1.2. Train types
 
 The new style train definition distinguishes between **TrainCardType** and **TrainType**. 
 
@@ -31,11 +31,11 @@ A single-sided train card can also be described that way, but for simplicity (an
 
     <TrainType name="2" majorStops="2" cost="80" quantity="6"/>
 
-### 1.3. The gory details
+## 1.3. The gory details
 
 _To describe all required and optional attributes of the_ `<TrainType>` _and_ `<Train>` _tags_.
 
-### 1.4. Background
+## 1.4. Background
 
 To achieve the dual train card functionality, the implicit data model (or class diagram) needed an update. 
 
