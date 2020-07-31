@@ -17,7 +17,7 @@ Examples:
     <AdjustPriceOnPayout pricePerJump="1"/>
 
 This is the 1830-style common case, where any payout causes a one-square movement to the right (or up). This is the default and may therefore be omitted.
-It says that the total payout must be larger than 1% of the share price to move one space. It works because revenues are always multiples of 10, and share prices above 990 do not occur.
+It says that the total payout must at least 1% of the share price to move one space. It works because revenue amounts are always a multiple of 10, and share prices above 990 do not occur.
 
     <AdjustPriceOnPayout pricePerJump="51,200,300,400"/>
 
