@@ -6,8 +6,6 @@ The trains of an 18xx game are configured in file `Game.xml` within the tag `<Co
 
 The details have considerably been changed in June 2020 with the introduction of "dual trains", i.e. train cards with a different train type on each side. However, the original way of describing one-sided train cards only, still works.
 
-_Note (to be moved to the main page): I'm using_ `monospace` _font for XML code snippets, and_ **bold** _font for relevant entity names, which usually are also Java class names._
-
 ## 1.2. Train types
 
 The new style train definition distinguishes between **TrainCardType** and **TrainType**. 
