@@ -16,5 +16,7 @@ Whether the ToC will be structured by type of entity (Train, Company, Map etc) o
 
 A next page may result from a new hard look I plan to have at the Special Properties with respect to which entities are the owner, the holder, the user and the recipient of any proceeds, such as selling bonus tokens. Like all things in Rails, everything starts with the 1830 way of doing things, which always is the default. Whilst working on 18Scan, I had great trouble to have Rails understand that in some games Specials can be used when still owned by a Player. I believe that this subject needs a fundamental revisit.
 
-That's all for now.
+
+_Note: I'm using_ `monospace` _font for XML code snippets, and_ **bold** _font for relevant entity names, which usually are also Java class names._
+
 
