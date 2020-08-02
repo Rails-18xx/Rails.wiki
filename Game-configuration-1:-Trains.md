@@ -31,7 +31,36 @@ A single-sided train card can also be described that way, but for simplicity (an
 
 ## 1.3. The gory details
 
-_To describe all required and optional attributes of the_ `<TrainType>` _and_ `<Train>` _tags_.
+Here all required and optional attributes of the `<TrainType>`_and `<Train>`_tags are described.
+
+### 1.3.1 `<TrainType>`
+
+The `<TrainType>` tag defines the attributes of class **TrainCardType**, from which the individual **TrainCard** instances are created. In case the train card is single-sided, all attributes of class **TrainType** can also be defined here. If the card is double sided, any such specifications in this tag act as defaults for the required separate `<Train>` tags, see below.
+
+    XML attribute       Mode         Default           Description
+    name                required     -none-            see above
+    quantity            required     -none-            a number > 0, or -1 which means unlimited
+    class               optional     TrainCardType     the Java class representing the TrainCardType
+    initialPortfolio    optional     IPO               where the cards are at game start. Values: IPO, POOL
+    obsoleting          optional     no                if the train can become 'obsolete'. Values: yes, no
+
+Inner tags:
+  
+### 1.3.2 `<Train>`
+
+The `<Train>` tag, if present, must be enclosed by the `<TrainType>` tag. It defines tha attributes of class **TrainType**,
+from which the individual **Train** instances are created. This tag is optional if the train card is single-sided, but required if it is double-sided.
+
+    XML attribute       Mode         Default           Description
+    name                required     -none-            see above
+    cost                required     -none-            the initial train price
+    exchangeCost        optional     no exchange       the price if an older train can be exchanged for this one
+    majorStops          required     -none-            the number of 'major' stops the train can call at.
+    minorStops          optional     none              the number of 'minor' stops the train can call at. Only for 'n+m' type trains.
+
+The meaning of 'major' and 'minor' stops is game-dependent. Games with no '+' trains only have major stops.
+
+Inner tags:
 
 ## 1.4. Background
 
