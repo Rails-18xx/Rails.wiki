@@ -31,7 +31,7 @@ A single-sided train card can also be described that way, but for simplicity (an
 
 ## 1.3. The gory details
 
-Here all required and optional attributes of the `<TrainType>`_and `<Train>`_tags are described.
+Here all required and optional attributes of the `<TrainType>`and `<Train>`tags are described.
 
 ### 1.3.1 `<TrainType>`
 
@@ -46,21 +46,24 @@ The `<TrainType>` tag defines the attributes of class **TrainCardType**, from wh
 
 Inner tags (all optional):
 
-    Tag name          XML attribute       Mode         Default           Description   
-    <NewPhase>        phaseName           required     -none-            phase started when first train of this type is bought.
-                                                                         pPhase name as defined under <PhaseManager>.
+    Tag name      XML attribute   Mode       Default    Description
+    <Train>                                             see below   
+    <NewPhase>    phaseName       required   -none-     phase started when first train of this type is bought.
+                                                        phase name as defined under <PhaseManager>.
+                  trainIndex      optional   1          which train card of that type starts the new Phase (18TN).
   
 ### 1.3.2 `<Train>`
 
-The `<Train>` tag, if present, must be enclosed by the `<TrainType>` tag. It defines tha attributes of class **TrainType**,
+The `<Train>` tag, if present, must be enclosed by the `<TrainType>` tag. It defines the attributes of class **TrainType**,
 from which the individual **Train** instances are created. This tag is optional if the train card is single-sided, but required if it is double-sided.
 
     XML attribute   Mode         Default       Description
     name            required     -none-        see above
-    cost            required     -none-        the initial train price
-    exchangeCost    optional     no exchange   the price if an older train can be exchanged for this one
-    majorStops      required     -none-        the number of 'major' stops the train can call at.
-    minorStops      optional     none          the number of 'minor' stops the train can call at. 
+    cost            required     -none-        initial train price
+    exchangeCost    optional     no exchange   price if an older train can be exchanged for this one
+    majorStops      required     -none-        number of 'major' stops the train can call at.
+                                               -1 means this is not a normally running train (e.g. Pullmann)
+    minorStops      optional     none          number of 'minor' stops the train can call at. 
                                                Only for 'n+m' type trains.
 
 The meaning of 'major' and 'minor' stops is game-dependent. Games with no '+' trains only have major stops.
@@ -69,8 +72,44 @@ Inner tags (all optional):
 
     Tag name   XML attribute   Mode       Default   Description   
     <Reach>    base            optional   stops     Values: stops, hexes (for H-trains)
-               countTowns      optional   yes       Values: yes, no
-    <Score>
+               countTowns      optional   yes       Values: yes, no (against train length)
+    <Score>    cities          optional   single    Values: single, double
+               towns           optional   yes       Values: yes, no
+
+### 1.3.3 `<Defaults>`
+
+The optional `<Defaults>` tag can include settings of all attributes that apply to all or most trains.
+It is mainly used to set the `<Reach>` and `<Score>` attributes, which often apply to all trains of a game.
+Any settings in `<TrainType>` and `<Train>` will override the default settings. 
+In addition, the following attribute is sometimes used:
+
+    XML attribute   Mode         Default       Description
+    class           optional     all trains    The train class to which these defaults apply.
+
+### 1.3.4 `<TrainBuyingRules>`
+
+This optional tag can include any number of the following inner tags:
+
+    Tag name                             Description   
+    <DualTrainBecomesUndecidedInPool/>   A two-sided train card may be flipped if bought from the Pool.
+                                         The default is that the original train choice persists.
+    <FaceValueIfDifferentPresidents/>    Buying a train between companies with different presidents can
+                                         only take place at face value (1851). By default this does not apply.
+
+### 1.3.5 Miscellaneous
+
+The `<Component>` tag that defines the **TrainManager** may, in addition to the mandatory `name` and `class` attributes, have one additional attribute:
+
+    XML attribute     Mode         Default            Description
+    ObsoleteTrainFor  optional     EXCEPT_TRIGGERING  Values: ALL and EXCEPT_TRIGGERING
+    
+This attribute is only used in 18AL and 18TN, and, in my opinion, misplaced. _For further study._ 
+
+Two more tags within the TrainManager component:
+
+    Tag name              Attribute   Values           Default   Description   
+    <DiscardTrain>        to          Pool, Scrapheap  Pool      Where discarded trains go to.
+    <RemoveTrainBeforeSR/>                                       Bought by foreigners.
 
 ## 1.4. Background
 
