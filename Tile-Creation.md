@@ -30,9 +30,9 @@ Some of its limitations are:
 - the strangest omission is that pointy tracks, as occur on off-board hexes, are not supported;
 - invisible connections, such as occur in some 1830 Reading variant cities, are not supported.
  
-For this and other reasons, it is sometimes necessary to exit SVG tile descriptions manually, and/or to have two versions of the same tile: an "internal" version, to generate the XML connectivity description, and an "external" version, to create the SVG file being displayed.
+For this and other reasons, it is sometimes necessary to edit SVG tile descriptions manually, and/or to have two versions of the same tile: an "internal" version, to generate the XML connectivity description, and an "external" version, to create the SVG file being displayed.
 
-The program comes with a tile database, originally containing 442 tiles, mostly tiles with IDs as defined in Blackwater Station's Tile Encyclopedia. It also contains the preprinted 1830 hexes as tiles with negative numbers. We have continued this approach when new tiles were added for other games, initially without much of a system, but in a leter stage we have started to use a more systematic approach using large negative numbers for preprinted tiles. The total tile set now adds up to 559 tiles.
+The program comes with a tile database, originally containing 442 tiles, mostly tiles with IDs as defined in Blackwater Station's Tile Encyclopedia. It also contains the preprinted 1830 hexes as tiles with negative numbers. We have continued this approach when new tiles were added for other games, initially without much of a system, but in a later stage we have started to use a more systematic approach using large negative numbers for preprinted tiles. The total tile set now adds up to 559 tiles.
 
 For the real (positive) tiles we follow the physical tile IDs where possible, adding 1000/2000/3000 in case of duplicate IDs (as did the original Tile Encyclopedia). The occasional alphanumeric ID has to be replaced by some number; there isn't yet a rule for that.
 
