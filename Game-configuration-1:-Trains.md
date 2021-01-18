@@ -37,10 +37,7 @@ Here all required and optional attributes of the `<TrainType>`and `<Train>`tags 
 
 The `<TrainType>` tag defines the attributes of class **TrainCardType**, from which the individual **TrainCard** instances are created. In case the train card is single-sided, all attributes of class **TrainType** can also be defined here. If the card is double sided, any such specifications in this tag act as defaults for the required separate `<Train>` tags, see below.
 
-    XML attribute       Mode         Default           Description/usage
-    
-***
-
+    **XML attribute       Mode         Default           Description/usage**
     name                required     -none-            see above
     quantity            required     -none-            a number > 0, or -1 which means unlimited
     class               optional     TrainCardType     the Java class representing the TrainCardType
@@ -50,7 +47,7 @@ The `<TrainType>` tag defines the attributes of class **TrainCardType**, from wh
 
 Inner tags (all optional):
 
-    Tag name      XML attribute   Mode       Default    Description
+    **Tag name      XML attribute   Mode       Default    Description**
     <Train>                                             see below   
     <NewPhase>    phaseName       required   -none-     phase started when first train of this type is bought.
                                                         phase name as defined under <PhaseManager>.
@@ -61,7 +58,7 @@ Inner tags (all optional):
 The `<Train>` tag, if present, must be enclosed by the `<TrainType>` tag. It defines the attributes of class **TrainType**,
 from which the individual **Train** instances are created. This tag is optional if the train card is single-sided, but required if it is double-sided.
 
-    XML attribute   Mode         Default       Description
+    **XML attribute   Mode         Default       Description**
     name            required     -none-        see above
     cost            required     -none-        initial train price
     exchangeCost    optional     no exchange   price if an older train can be exchanged for this one
@@ -74,7 +71,7 @@ The meaning of 'major' and 'minor' stops is game-dependent. Games with no '+' tr
 
 Inner tags (all optional):
 
-    Tag name   XML attribute   Mode       Default   Description   
+    **Tag name   XML attribute   Mode       Default   Description**   
     <Reach>    base            optional   stops     Values: stops, hexes (for H-trains)
                countTowns      optional   yes       Values: yes, no (against train length)
     <Score>    cities          optional   single    Values: single, double
@@ -87,14 +84,14 @@ It is mainly used to set the `<Reach>` and `<Score>` attributes, which often app
 Any settings in `<TrainType>` and `<Train>` will override the default settings. 
 In addition, the following attribute is sometimes used:
 
-    XML attribute   Mode         Default       Description
+    **XML attribute   Mode         Default       Description**
     class           optional     all trains    The train class to which these defaults apply.
 
 ### 1.3.4 `<TrainBuyingRules>`
 
 This optional tag can include any number of the following inner tags:
 
-    Tag name                             Description   
+    **Tag name                             Description**   
     <DualTrainBecomesUndecidedInPool/>   A two-sided train card may be flipped if bought from the Pool.
                                          The default is that the original train choice persists.
     <FaceValueIfDifferentPresidents/>    Buying a train between companies with different presidents can
@@ -104,14 +101,14 @@ This optional tag can include any number of the following inner tags:
 
 The `<Component>` tag that defines the **TrainManager** may, in addition to the mandatory `name` and `class` attributes, have one additional attribute:
 
-    XML attribute     Mode         Default            Description
+    **XML attribute     Mode         Default            Description**
     ObsoleteTrainFor  optional     EXCEPT_TRIGGERING  Values: ALL and EXCEPT_TRIGGERING
     
 This attribute is only used in 18AL and 18TN, and, in my opinion, misplaced. _For further study._ 
 
 Two more tags within the TrainManager component:
 
-    Tag name              Attribute   Values           Default   Description   
+    **Tag name              Attribute   Values           Default   Description**   
     <DiscardTrain>        to          Pool, Scrapheap  Pool      Where discarded trains go to.
     <RemoveTrainBeforeSR/>                                       Bought by foreigners.
 
