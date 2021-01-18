@@ -11,11 +11,11 @@ The values of these properties are static, these do not change during a game. Th
 The stop properties include:
 
 * **runTo**: if trains may run _to_ or _from_ a station as the start- or endpoint of a route. Possible values are: `"yes"`, `"no"`, `"tokenonly"` and `"trains:xxxx"`.
-The value `"tokenonly"` means that access is only granted for a company that has laid a token in that hex (as with the 18Scan offmap cities).
-A special value is `"trains:xxxx"`, where "xxxx" must indicate one of more train _categories_ (passenger, goods) that are allowed to run to a station (`"passenger"` is the default and can be omitted if only one category applies, as is usually the case).
+The value `"tokenonly"` means that access is only granted to a company that has laid a token in that hex (as with the 18Scan offmap cities).
+A special value is `"trains:xxxx"` (no spaces), where "xxxx" must indicate one of more train _categories_ (passenger, goods) that are allowed to run to a station. `"passenger"` is the default and can be omitted if only one category applies, as is usually the case. Other names (such as `"goods"`) are not predefined and free to choose.
 
 * **runThrough**: if trains may run _through_ a station (if not fully tokened). Possible values are: `"yes"`, `"no"` and `"tokenonly"`.
-Again, `"tokenonly"` means that access is only granted for a company that has laid a token in that hex. This appplies to the PRR home station in 1830.
+Again, `"tokenonly"` means that access is only granted to a company that has laid a token in that hex. This applies to the PRR home station in 1830.
 
 * **mutexId**: an arbitrary string that can be used to mark certain stations of which only one may be included in a train route. For instance, in 1837, goods trains may only access one mine. This can be achieved to mark all mines with `mutexId="Mine"` (or any other string). 
 This property replaces the former property **loop**, which only restricted running to two stations on the same hex or off-map area. 
