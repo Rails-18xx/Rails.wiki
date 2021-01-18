@@ -37,12 +37,16 @@ Here all required and optional attributes of the `<TrainType>`and `<Train>`tags 
 
 The `<TrainType>` tag defines the attributes of class **TrainCardType**, from which the individual **TrainCard** instances are created. In case the train card is single-sided, all attributes of class **TrainType** can also be defined here. If the card is double sided, any such specifications in this tag act as defaults for the required separate `<Train>` tags, see below.
 
-    XML attribute       Mode         Default           Description
+    XML attribute       Mode         Default           Description/usage
+    
+***
+
     name                required     -none-            see above
     quantity            required     -none-            a number > 0, or -1 which means unlimited
     class               optional     TrainCardType     the Java class representing the TrainCardType
     initialPortfolio    optional     IPO               where the cards are at game start. Values: IPO, POOL
     obsoleting          optional     no                if the train can become 'obsolete'. Values: yes, no
+    category            optional     passenger         if some trains (e.g. "goods") have different Stop properties
 
 Inner tags (all optional):
 
