@@ -21,7 +21,7 @@ Again, `"tokenonly"` means that access is only granted to a company that has lai
 This property replaces the former property **loop**, which only restricted running to two stations on the same hex or off-map area. 
 The existing hex property **city** still performs that same function, mainly used for off-map  areas and cities like Berlin in 1835.
 
-* **score**: the value can be either `"major"` or `"minor"`. Only needed for "+" trains, to count their stops appropriately. `"major"` applies to stops counting towards the number before the "+", and `"minor"` similarly to the count after the "+".
+* **score**: the value can be `"major"`, `"minor"` or `"no"`. Only needed for "+" trains, to count their stops appropriately. `"major"` applies to stops counting towards the number before the "+", and `"minor"` similarly to the count after the "+".
 
 ## 3.3. Specification levels
 
