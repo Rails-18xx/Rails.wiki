@@ -28,9 +28,45 @@ The intended terminology is as follows:
 
 ## 2.2: Basics
 
-Certificates are defined in `CompanyManager.xml` 
+The certificates of companies are defined in `CompanyManager.xml` by one or more `<Certificate>` tags within either `<Company>` or `<CompanyType>` tags. Certificates defined for a company type are applied to all companies of that type, and cannot be redefined for such companies, as all Certificate specifications add up.
+
+### 2.2.1: Attributes
+
+    Attribute name   Values        Mandatory?   Remarks
+    --------------------------------------------------------------------------------------------
+    type             "President"   see note 1   
+    shares           number           yes       usually 1 or 2; other values are rare.
+    number           number           yes       the number of certificates of that specification.
+    available        "yes"/"no"       no        cert-level availability, see note 2
+
+Notes:
+1. The only allowed value is `President`. This attribute is mandatory for the first certificate, and forbidden for all others.
+
+2. This attribute is also called "certificate level availability" and should not be confused with the "company-level availability", which is defined per company (see chapter 2.3 below). The default value is `yes` or `true`, in which case this attribute is usually omitted. The value `no` or `false` means that the certificate(s) are never directly buyable, but will be exchanged at some point for another certificate. (Perhaps `reserved` would have been a better attribute name; it once existed but was not parsed and used).
+
+### 2.2.2: Numbering
+
+Each certificate in a game gets a unique identifier, which can sometimes be found in log files. 
+
+Certificate ids have the format `comp_seqno` where `comp` is the company id (usually an abbreviation of the company name), and `seqno` a sequence number starting at 0. The president's certificate always has sequence number 0.
 
 ## 2.3: Company and Certificate availability
+
+Both the `<Company>` and `<Certificate>` tags can have the attribute `available="no"`, but the meaning of these attributes is different.
+
+Availability on _company level_ defines into which Bank portfolio (either `unavailable` or `ipo`) all _buyable_ certificates will be inserted at the game start: if "yes" then in `ipo`, otherwise in `unavailable`. In the latter case, the buyable certificates of a company must at some point in the game be transferred to `ipo`, which process is preferrably to be configured by `<ReleaseRule>` tags (see chapter 2.4). Only certificates in `ipo` (and, of course, `pool` and in some games a company `treasury`) can be bought in Stock Rounds.  
+
+Availability on _certificate level_ defines in which Bank portfolio the certificates will end up once company certificates become buyable. If "yes", to the `ipo`, else these stay in `unavailable`.
+
+In a table:
+
+    Comp-level   Cert-level   At game start   When buyable
+    ------------------------------------------------------
+       yes          yes           ipo             ipo
+       no           yes        unavailable        ipo
+       yes          no         unavailable    unavailable
+       no           no         unavailable    unavailable
+
 
 ## 2.4: Company and certificate releases
 
