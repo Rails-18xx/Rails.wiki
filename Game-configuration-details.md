@@ -1,5 +1,9 @@
 # Game configuration details
 
+by Erik Vos
+
+Last update 2021/02/20
+
 ## Introduction
 
 This is an attempt to start setting up a more structured setup of Wiki pages to document the details of creating the per-game XML configuration files, in particular the more complex details. Initially my contribution may be little more than a number of separate topics about configuration issues that I had to deal with myself, but I have some hope that it could grow to a comprehensive overview at some point in the (maybe far) future. Of course, others are encouraged to contribute to this brave effort.
