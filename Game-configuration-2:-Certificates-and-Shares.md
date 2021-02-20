@@ -1,12 +1,50 @@
-# 2: Share price movements
+# 2: Certificates and shares
 
-## 2.1: Introduction
+by Erik Vos
+
+## 2.1: Terminology
+
+_In Rails, there is no such thing as a share object._
+
+18xx games generally make a sharp distinction between shares and certificates. From the early days on, Rails has attempted to strictly follow that distinction, although in practice it has not always happened. Occasionally I am renaming variables and methods to move towards that goal.
+
+In short: _certificates_ are objects, _shares_ are just administrative numbers.   
+
+
+The intended terminology is as follows:
+
+**Certificate**: a Java object that represents a card in the physical board game. Each such card represents a certain percentage of ownership (a _share_) of a company. In practice, that percentage varies between 5% and 100%.
+
+**Certificates**: a collection of such objects, together representing a certain percentage of ownership.
+
+**Certificate size**: the number of _share units_ (or _shares_ for short) represented by one certificate.
+
+**Share unit**: a number representing the smallest certificate size of one company. Again, share units vary from 5% to 100%.
+
+**Share**: a number representing a certain percentage of ownership of a company, usually the total size of a set of certificates.
+
+**Shares**: the number of _share units_ contained in a _share_ (i.e. one or more certificates).
+
+
+## 2.2: Basics
+
+Certificates are defined in `CompanyManager.xml` 
+
+## 2.3: Company and Certificate availability
+
+## 2.4: Company and certificate releases
+
+## 2.5: Share prices
+
+## 2.6: Share price movements
+
+### 2.6.1: Introduction
 
 Most of the rules governing share price changes have so far been hardcoded. This will not entirely change, but the differences between games are usually not that dramatic that these cannot be handled by simple configuration clauses. This Wiki chapter will describe which rules currently can be tweaked by XML, obviating the need to write overriding methods in game-specific subclasses.
 
 As yet, the only case that is configurable this way is the way how share prices move on  dividend payouts. Other cases may follow when applicable.
 
-## 2.2: Dividend payout
+### 2.6.2: Dividend payout
 
 Many games follow the simple 1830 rule that any payout will move the price token one square to the right. However, an increasing number of games follows different schemes. It turns out that a very simple configuration scheme can catch all cases in games that so far have attracted the interest of Rails developers.
 
@@ -33,4 +71,4 @@ Other cases:
 
 SOH:  `<AdjustPriceOnPayout pricePerJump="101,201"/>` - share prices must be exceeded, not just reached
 
-This scheme works for both linear and rectangular stock markets. It is unclear if it could be made to work for the hexagonal market of 1837. So far it has only been implemented for 18Scan, and SOH will follow. It is left to the developers if they want to use this scheme for other games. The default implementation in `OperatingRound.payout()` follows this scheme.
+This scheme works for both linear and rectangular stock markets. It is unclear if it could be made to work for the hexagonal market of 1837. So far it has only been implemented for 18Scan and SOH. Others may follow. It is left to the developers if they want to use this scheme for other games. The default implementation in `OperatingRound.payout()` follows this scheme.
