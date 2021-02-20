@@ -74,7 +74,7 @@ In a table:
 
 The term "release" is used here to describe the process of making initially unavailable company certificates buyable in stock rounds (if the word 'release' is considered ambiguous, I'm open to better suggestions). This is done by moving certificate objects from the `unavailable` to the `ipo` Bank portfolio. 
 
-Where applicable, `CompanyManager.xml` can now contain any number of `<ReleaseRule>` tags withing the `<CompanyManager>` tag. For each rule, an instance is created of the new ReleaseRule class, which does the checking and releasing.
+Where applicable, `CompanyManager.xml` can now contain any number of `<ReleaseRule>` tags withing the `<CompanyManager>` tag. For each rule, an instance is created of the new **ReleaseRule** class, which does the checking and releasing.
 
 **Attributes**:
 
