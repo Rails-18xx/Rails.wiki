@@ -2,13 +2,15 @@
 
 by Erik Vos
 
+Last update 2021/02/20
+
 ## 2.1: Terminology
 
 _In Rails, there is no such thing as a share object._
 
 18xx games generally make a sharp distinction between shares and certificates. From the early days on, Rails has attempted to strictly follow that distinction, although in practice it has not always happened. Occasionally I am renaming variables and methods to move towards that goal.
 
-In short: _certificates_ are objects, _shares_ are just administrative numbers.   
+In short: _certificates_ are objects, words containing _share_ refer to administrative numbers.   
 
 
 The intended terminology is as follows:
@@ -40,9 +42,9 @@ The certificates of companies are defined in `CompanyManager.xml` by one or more
     available        "yes"/"no"       no        cert-level availability, see note 2
 
 Notes:
-1. The only allowed value is `President`. This attribute is mandatory for the first certificate, and forbidden for all others.
+1. The only allowed value is `"President"`. This attribute is mandatory for the first certificate, and forbidden for all others.
 
-2. This attribute is also called "certificate level availability" and should not be confused with the "company-level availability", which is defined per company (see chapter 2.3 below). The default value is `yes` or `true`, in which case this attribute is usually omitted. The value `no` or `false` means that the certificate(s) are never directly buyable, but will be exchanged at some point for another certificate. (Perhaps `reserved` would have been a better attribute name; it once existed but was not parsed and used).
+2. This attribute is also called "certificate-level availability" and should not be confused with the "company-level availability", which is defined per company (see chapter 2.3 below). The default value is `yes` or `true`, in which case this attribute is usually omitted. The value `no` or `false` means that the certificate(s) are never directly buyable, but will be exchanged at some point for another certificate. (Perhaps `reserved` would have been a better attribute name; it once existed but was not parsed and used).
 
 ### 2.2.2: Numbering
 
@@ -56,7 +58,7 @@ Both the `<Company>` and `<Certificate>` tags can have the attribute `available=
 
 Availability on _company level_ defines into which Bank portfolio (either `unavailable` or `ipo`) all _buyable_ certificates will be inserted at the game start: if "yes" then in `ipo`, otherwise in `unavailable`. In the latter case, the buyable certificates of a company must at some point in the game be transferred to `ipo`, which process is preferrably to be configured by `<ReleaseRule>` tags (see chapter 2.4). Only certificates in `ipo` (and, of course, `pool` and in some games a company `treasury`) can be bought in Stock Rounds.  
 
-Availability on _certificate level_ defines in which Bank portfolio the certificates will end up once company certificates become buyable. If "yes", to the `ipo`, else these stay in `unavailable`.
+Availability on _certificate level_ defines in which Bank portfolio the certificates will end up once company certificates become buyable. If "yes", in the `ipo`, else these stay in `unavailable`.
 
 In a table:
 
@@ -69,6 +71,36 @@ In a table:
 
 
 ## 2.4: Company and certificate releases
+
+The term "release" is used here to describe the process of making initially unavailable company certificates buyable in stock rounds (if the word 'release' is considered ambiguous, I'm open to better suggestions). This is done by moving certificate objects from the `unavailable` to the `ipo` Bank portfolio. 
+
+Where applicable, `CompanyManager.xml` can now contain any number of `<ReleaseRule>` tags withing the `<CompanyManager>` tag. For each rule, an instance is created of the new ReleaseRule class, which does the checking and releasing.
+
+**Attributes**:
+
+    Attribute     Mandatory?    Values                                   See note
+    -------------------------------------------------------------------------------
+    sold             yes        comma-separated list of sold conditions      1
+    released         yes        comma-separated list of company names        2
+
+Notes:
+
+1. A sold condition has the format `company:percentage`, of which company is the (abbreviated) name, and `percentage` is the share (remember: percentage of ownership) that must have  been sold from the IPO.  This part is optional, absence means that no certificate of that company may be left in the IPO. (The percentage as defined here only works for companies that start with 100% shares in the IPO. If other cases surface, the sold check must be refined). The whole sold list may also consist of the single word `"StartPacket"`, in which case the start packet is checked for being complately sold.
+
+2. From each company in the released list, alle certificates _not_ marked unavailable are moved to the IPO.
+
+Examples:
+
+- In 1835: `<ReleaseRule sold="BA:20" released="PR"/>` releases the 40% buyable Prussian certificates as soon as the Badische has started by buying its 20% presidency.
+
+- in 1837v1: `<ReleaseRule sold="StartPacket" released="K1,K2,K3"/>` releases the KK minors as soon as the start packet is completely sold. (I'm not sure if specifying this rule is really inevitable in this case; it so happened that the KK minors were marked unavailable.) 
+
+- in 1837v2: `<ReleaseRule sold="U1,U3" released="BH,BK,CL,GT,MS,SB,TH,KK,Sd,Ug"/>` releases the buyable certificates of all major companies. The sold rule here refers to the second shares of these Ug minors, which are sold in a stock round.
+
+The rules are checked in the sequence in which these are specified, and only the first unfulfilled rule is checked at each point in time. So the ordering of these rules is critically important.
+
+This new feature has been applied to 1835 and 1837; I will look at 1825 later.
+
 
 ## 2.5: Share prices
 
