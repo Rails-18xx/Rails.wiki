@@ -12,7 +12,9 @@ Whether the ToC will be structured by type of entity (Train, Company, Map etc) o
 
 [1. Trains](https://github.com/Rails-18xx/Rails/wiki/Game-configuration-1%3A-Trains)
 
-[2. Share price changes](https://github.com/Rails-18xx/Rails/wiki/Game-configuration-2:-Share-price-movements)
+[2. Certificates and Shares](https://github.com/Rails-18xx/Rails/wiki/Game-configuration-2:-Certificates-and-Shares)
+
+[3. Stop properties](https://github.com/Rails-18xx/Rails/wiki/Game-configuration-3:-Stop-properties)
 
 A next page may result from a new hard look I plan to have at the Special Properties with respect to which entities are the owner, the holder, the user and the recipient of any proceeds, such as selling bonus tokens. Like all things in Rails, everything starts with the 1830 way of doing things, which always is the default. Whilst working on 18Scan, I had great trouble to have Rails understand that in some games Specials can be used when still owned by a Player. I believe that this subject needs a fundamental revisit.
 
