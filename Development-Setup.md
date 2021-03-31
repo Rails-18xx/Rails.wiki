@@ -67,16 +67,16 @@ https://join.slack.com/t/rails-18xx/shared_invite/zt-ctmyh87p-0FSPRE61UnTie23~yb
 ## Release Process
 
 The mechanism to release a new version is as simple as following:
-Change the Readme.md and Changelog.md with the appropriate information.
-change the Version in settings.gradle
-push the commit
-add a tag called **releases/x.y.z** to the commit you plan on publishing. This will start a workflow on github leading to a new release.
-Go to the release on github [Rails Release on Github](https://github.com/Rails-18xx/Rails/releases)
-Edit any necessary information.
-Download the created release packages.
-Followup on sourceforge:
-Go to [Sourceforge Rails Repository](https://sourceforge.net/projects/rails/files/Rails/)
-Create a new folder with the appropriate name corresponding to your release.
-Upload the files from above into that folder.
-After the upload has finished klick on the i symbol and link the appropriate usage information (which plattform that file is suitable for).
+* Change the Readme.md and Changelog.md with the appropriate information.
+* change the Version in settings.gradle
+* push the commit
+* add a tag called **releases/x.y.z** to the commit you plan on publishing. This will start a workflow on github leading to a new release.
+* Go to the release on github [Rails Release on Github](https://github.com/Rails-18xx/Rails/releases)
+* Edit any necessary information.
+* Download the created release packages.
+* Followup on sourceforge:
+* * Go to [Sourceforge Rails Repository](https://sourceforge.net/projects/rails/files/Rails/)
+* * Create a new folder with the appropriate name corresponding to your release.
+* * Upload the files from above into that folder.
+* * After the upload has finished klick on the i symbol and link the appropriate usage information (which plattform that file is suitable for).
 
