@@ -64,7 +64,7 @@ Some of the commonly used tasks:
 We use Slack as communication channel. If you want to discuss things around Rails-18xx development feel free to join us at:
 https://join.slack.com/t/rails-18xx/shared_invite/zt-ctmyh87p-0FSPRE61UnTie23~ybB6Dg
 
-##Release Process
+## Release Process
 
 The mechanism to release a new version is as simple as following:
 Change the Readme.md and Changelog.md with the appropriate information.
