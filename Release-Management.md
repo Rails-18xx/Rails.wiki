@@ -37,3 +37,17 @@ Maintenance releases require some extra steps because we need to ensure that cha
 2. Commits merged into master are then cherry-picked into the maintenance branch.
 3. A new tag `releases/x.y.z` is created _against the maintenance branch_, `x.y`, triggering GitHub Actions to create the release.
 4. Edit the release document to include the changelogs, release notes, etc.
+
+## Additional Information
+
+* Change the Readme.md and Changelog.md with the appropriate information.
+* change the Version in settings.gradle
+* Go to the release on github [Rails Release on Github](https://github.com/Rails-18xx/Rails/releases)
+* Edit any necessary information.
+* Download the created release packages.
+* Followup on sourceforge:
+* * Go to [Sourceforge Rails Repository](https://sourceforge.net/projects/rails/files/Rails/)
+* * Create a new folder with the appropriate name corresponding to your release.
+* * Upload the files from above into that folder.
+* * After the upload has finished klick on the i symbol and link the appropriate usage information (which plattform that file is suitable for).
+
