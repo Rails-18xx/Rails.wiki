@@ -1,5 +1,10 @@
 # Rails 2.x Roadmap
 
+## Rails 2.4.5
+
+Various Bugfixes and some new games got implemented. Steam over Holland, 18Scan and 18Chesapeake.
+Currently in active Development is 1837 which can be played up to certain events (Coal Company Merging) already.
+
 ## Release Candidate 3
 
 Mostly Bugfixes and incoporating all changes Stefan Frey made to the internal Structure
