@@ -14,8 +14,8 @@ The stop properties include:
 The value `"tokenonly"` means that access is only granted to a company that has laid a token in that hex (as with the 18Scan offmap cities).
 A special value is `"trains:xxxx"` (no spaces), where "xxxx" must indicate one or more train _categories_ (passenger, goods) that are allowed to run to a station. `"passenger"` is the default and can be omitted if a game has only one train category, as is usually the case. Other names (such as `"goods"`) are not predefined and free to choose. Multiple values after the colon are allowed and should be separated by commas.
 
-* **runThrough**: if trains may run _through_ a station (if not fully tokened). Possible values are: `"yes"`, `"no"` and `"tokenonly"`.
-Again, `"tokenonly"` means that access is only granted to a company that has laid a token in that hex. This applies to the PRR home station in 1830.
+* **runThrough**: if trains may run _through_ a station (if not fully tokened). Possible values are: `"yes"`, `"no"`, `"tokenonly"` and `"always"`.
+Again, `"tokenonly"` means that access is only granted to a company that has laid a token in that hex. This applies to the PRR home station in 1830. `"always"` allows running through a station even if it is fully tokened.
 
 * **mutexId**: an arbitrary string that can be used to mark certain stations of which only one may be included in a train route. For instance, in 1837, goods trains may only access one mine. This can be achieved to mark all mines with `mutexId="Mine"` (or any other string). 
 This property replaces the former property **loop**, which only restricted running to two stations on the same hex or off-map area. 
