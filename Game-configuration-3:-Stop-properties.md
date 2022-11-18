@@ -49,8 +49,8 @@ This is the recommended method to define default stop properties per stop type.
 
 6. Generic default properties per type. These are hard-coded in class `Access` for all of the predefined Stop types.
 
-7. If even level 6 fails, the `CITY` type in class `Access` is used.
+7. If even level 6 fails, the `CITY` type defaults in class `Access` are used.
 
-Any property takes the value that is defined on the highest level where it appears in an `<Access>` tag.
+Any property takes the value that is defined on the highest level where it appears in an `<Access>` tag. As long as it does not appear, it falls through.
 
 ## 3.4. Configuration details 
